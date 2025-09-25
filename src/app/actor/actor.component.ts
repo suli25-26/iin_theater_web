@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ApiService } from '../shared/api.service';
 
 @Component({
   selector: 'app-actor',
@@ -8,5 +9,19 @@ import { Component } from '@angular/core';
   styleUrl: './actor.component.css'
 })
 export class ActorComponent {
+  actors: any;
+  constructor(private api: ApiService){}
 
+  ngOnInit(){
+    this.getActors()
+  }
+
+  getActors() {
+    this.api.getActors().subscribe({
+      next: (result: any) => {
+        console.log(result.data)
+        this.actors = result.data
+      }
+    })
+  }
 }
